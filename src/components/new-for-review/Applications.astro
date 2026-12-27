@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import { environments } from '../../data/newForReview';
+
+const leadEnvironments = environments.filter((env) => env.featured);
+const secondaryEnvironments = environments.filter((env) => !env.featured);
+---
+
+<section id="applications" class="py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+      <div class="flex flex-col gap-5 lg:col-span-6">
+        <p class="font-mono text-sm uppercase tracking-wide text-ink-secondary tabular-nums sm:text-[0.8125rem]">
+          03 / Applications
+        </p>
+        <h2 class="max-w-[20ch] font-display text-4xl font-medium tracking-tight text-balance text-ink sm:text-5xl">
+          Built for high-mix operations
+        </h2>
+      </div>
+
+      <div class="lg:col-span-6">
+        <p class="max-w-[54ch] text-lg/8 text-pretty text-ink-secondary">
+          Our team has worked with IKEA, ABB, AstraZeneca, and Universal Robots across retail
+          distribution, industrial robotics, and pharmaceutical production. Different operations,
+          but the same question comes up in each: which repetitive work is worth handing to a
+          machine?
+        </p>
+      </div>
+    </div>
+
+    <!-- Lead operating environments (2-column wide editorial row) -->
+    <div class="mt-14 grid gap-10 lg:grid-cols-2">
+      {
+        leadEnvironments.map(({ index, title, scope, description, image }) => (
+          <figure class="flex flex-col gap-5">
+            <div class="aspect-16/10 overflow-hidden rounded-[min(1.5vw,14px)] bg-surface outline-1 -outline-offset-1 outline-black/10">
+              <Image
+                src={image}
+                alt=""
+                widths={[640, 1280]}
+                sizes="(max-width: 1024px) 92vw, 600px"
+                loading="lazy"
+                class="size-full object-cover"
+              />
+            </div>
+            <figcaption class="flex flex-col gap-2">
+              <div class="flex items-baseline justify-between gap-4 border-b border-zinc-950/10 pb-3">
+                <h3 class="font-display text-2xl font-medium tracking-tight text-ink">{title}</h3>
+                <p class="font-mono text-sm text-ink-secondary tabular-nums sm:text-[0.8125rem]">
+                  {index}
+                </p>
+              </div>
+              <p class="pt-1 text-base/6 font-medium text-ink sm:text-sm/6">{scope}.</p>
+              <p class="max-w-[52ch] text-base/7 text-pretty text-ink-secondary sm:text-sm/6">
+                {description}
+              </p>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+
+    <!-- Additional operating environments (3-column editorial row) -->
+    <div class="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        secondaryEnvironments.map(({ index, title, scope, description, image }) => (
+          <figure class="flex flex-col gap-5">
+            <div class="aspect-4/3 overflow-hidden rounded-[min(1.5vw,14px)] bg-surface outline-1 -outline-offset-1 outline-black/10">
+              <Image
+                src={image}
+                alt=""
+                widths={[480, 960]}
+                sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 400px"
+                loading="lazy"
+                class="size-full object-cover"
+              />
+            </div>
+            <figcaption class="flex flex-col gap-2">
+              <div class="flex items-baseline justify-between gap-4 border-b border-zinc-950/10 pb-3">
+                <h3 class="font-display text-xl font-medium tracking-tight text-ink">{title}</h3>
+                <p class="font-mono text-sm text-ink-secondary tabular-nums sm:text-[0.8125rem]">
+                  {index}
+                </p>
+              </div>
+              <p class="pt-1 text-base/6 font-medium text-ink sm:text-sm/6">{scope}.</p>
+              <p class="max-w-[44ch] text-base/7 text-pretty text-ink-secondary sm:text-sm/6">
+                {description}
+              </p>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

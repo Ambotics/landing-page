@@ -1,0 +1,91 @@
+---
+import { Image } from 'astro:assets';
+import robotImage from '../../assets/hero/robot_2x.webp';
+import { heroFacts } from '../../data/newForReview';
+---
+
+<section id="top" class="pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-12 lg:pb-24">
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+      <div class="flex flex-col gap-8 lg:col-span-7">
+        <div class="flex items-center gap-2.5 font-mono text-sm uppercase tracking-wide text-ink-secondary sm:text-[0.8125rem]">
+          <span class="size-2 shrink-0 rounded-full bg-cobalt" aria-hidden="true"></span>
+          <p>Copenhagen · Industrial AI Robotics</p>
+        </div>
+
+        <div>
+          <h1 class="max-w-[16ch] font-display text-5xl font-medium tracking-tight text-balance text-ink sm:text-6xl lg:text-7xl">
+            Robots built for actual work
+          </h1>
+          <p class="mt-6 max-w-[48ch] text-lg/8 text-pretty text-ink-secondary">
+            AI-native dual-arm robots designed, trained, and operated end to end for high-mix
+            industrial operations — built around measurable return, not lab demos.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 text-base sm:text-sm">
+          <!-- The single filled primary CTA button on the page -->
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 rounded-full bg-ink py-3 pr-5 pl-6 font-medium text-canvas hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt sm:py-2.5 sm:pr-4 sm:pl-5"
+          >
+            <span>Evaluate a task</span>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="size-4 shrink-0 stroke-current">
+              <path
+                d="M3.25 8h9.5M8.75 4 12.75 8l-4 4"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path>
+            </svg>
+          </a>
+
+          <a
+            href="#system"
+            class="inline-flex items-center gap-1.5 font-medium text-ink underline decoration-zinc-950/25 underline-offset-4 hover:decoration-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt"
+          >
+            <span>Inspect the system</span>
+          </a>
+        </div>
+
+        <dl class="grid grid-cols-1 gap-6 border-t border-zinc-950/10 pt-8 sm:grid-cols-3 sm:gap-8">
+          {
+            heroFacts.map(({ term, detail }) => (
+              <div class="flex flex-col gap-1.5">
+                <dt class="text-base/6 font-medium text-ink sm:text-sm/6">{term}</dt>
+                <dd class="text-base/6 text-pretty text-ink-secondary sm:text-sm/6">{detail}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="[--padding:--spacing(2)] [--radius:var(--radius-2xl)] rounded-(--radius) bg-surface p-(--padding) ring-1 ring-zinc-950/8">
+          <div class="studio-grid-light relative flex flex-col justify-between overflow-hidden rounded-[calc(var(--radius)-var(--padding))] bg-linear-to-b from-[#f3f2ed] via-[#eae7de] to-[#e2dfd5] px-5 py-4 sm:px-6 sm:py-5">
+            <div class="flex items-center justify-between gap-4 font-mono text-[0.75rem] uppercase tracking-wide text-ink-secondary tabular-nums">
+              <p>Platform // AMB-01</p>
+              <p>55.667° N</p>
+            </div>
+
+            <div class="relative mx-auto my-1 flex w-full max-w-[290px] items-center justify-center sm:max-w-[320px]">
+              <Image
+                src={robotImage}
+                alt="Ambotics dual-arm mobile robot on a telescoping lifting column and wheeled base, with the cobalt Ambotics mark on its chest."
+                widths={[480, 960]}
+                sizes="(max-width: 1024px) 80vw, 320px"
+                loading="eager"
+                fetchpriority="high"
+                class="relative z-10 h-auto w-full select-none"
+              />
+            </div>
+
+            <div class="flex items-center justify-between gap-4 border-t border-zinc-950/10 pt-3.5 font-mono text-[0.75rem] uppercase tracking-wide text-ink-secondary">
+              <p>Dual-Arm · Stereo Vision</p>
+              <p class="text-cobalt">In-House Stack</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

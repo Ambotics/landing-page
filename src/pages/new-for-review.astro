@@ -1,0 +1,29 @@
+---
+import NewForReviewLayout from '../layouts/NewForReviewLayout.astro';
+import Header from '../components/new-for-review/Header.astro';
+import Hero from '../components/new-for-review/Hero.astro';
+import Thesis from '../components/new-for-review/Thesis.astro';
+import SystemShowcase from '../components/new-for-review/SystemShowcase.astro';
+import Applications from '../components/new-for-review/Applications.astro';
+import Deployment from '../components/new-for-review/Deployment.astro';
+import ContactSection from '../components/new-for-review/ContactSection.astro';
+import Footer from '../components/new-for-review/Footer.astro';
+---
+
+<NewForReviewLayout
+  title="Ambotics — Robots built for actual work"
+  description="AI-native dual-arm robots designed, trained, and operated end to end for high-mix industrial operations."
+>
+  <Header />
+
+  <main id="main" class="isolate">
+    <Hero />
+    <Thesis />
+    <SystemShowcase />
+    <Applications />
+    <Deployment />
+    <ContactSection />
+  </main>
+
+  <Footer />
+</NewForReviewLayout>
