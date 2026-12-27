@@ -1,0 +1,52 @@
+---
+import { deploymentSteps } from '../../data/newForReview';
+---
+
+<section id="deployment" class="border-y border-zinc-950/8 bg-surface py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <div class="flex flex-col gap-5">
+      <p class="font-mono text-sm uppercase tracking-wide text-ink-secondary tabular-nums sm:text-[0.8125rem]">
+        04 / Turnkey Deployment
+      </p>
+      <h2 class="max-w-[24ch] font-display text-4xl font-medium tracking-tight text-balance text-ink sm:text-5xl">
+        We take the whole job
+      </h2>
+      <p class="max-w-[54ch] text-lg/8 text-pretty text-ink-secondary">
+        You should not have to become a robotics expert or coordinate a row of integrators to keep a
+        cell running. When we take a job on, we own the hardware, installation, daily operation, and
+        support long after day one.
+      </p>
+    </div>
+
+    <dl class="mt-14 grid grid-cols-1 border-t border-zinc-950/10 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        deploymentSteps.map(({ index, title, description }, i) => (
+          <div
+            class:list={[
+              'flex flex-col gap-3',
+              // Mobile single-column horizontal dividers and vertical padding
+              i === 0 ? 'pt-8 pb-8' : 'border-t border-zinc-950/10 py-8',
+              // 2-column (sm) divider and edge padding reset
+              'sm:py-8',
+              i < 2 ? 'sm:border-t-0' : 'sm:border-t sm:border-zinc-950/10',
+              i % 2 === 0
+                ? 'sm:pr-8 sm:pl-0'
+                : 'sm:border-l sm:border-zinc-950/10 sm:pr-0 sm:pl-8',
+              // 4-column (lg) single row with vertical dividers and edge alignment
+              'lg:border-t-0 lg:pt-8 lg:pb-0',
+              i === 0 && 'lg:pr-8 lg:pl-0',
+              i > 0 && i < 3 && 'lg:border-l lg:border-zinc-950/10 lg:px-8',
+              i === 3 && 'lg:border-l lg:border-zinc-950/10 lg:pr-0 lg:pl-8',
+            ]}
+          >
+            <p class="font-mono text-sm font-medium text-cobalt tabular-nums sm:text-[0.8125rem]">
+              {index}
+            </p>
+            <dt class="font-display text-xl font-medium tracking-tight text-ink">{title}</dt>
+            <dd class="text-base/7 text-pretty text-ink-secondary sm:text-sm/6">{description}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

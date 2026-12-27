@@ -1,0 +1,20 @@
+---
+// Freed Ambotics geometric split-A monogram.
+// Derived directly from the exact inner geometry of src/assets/mark.svg
+// so the web brand identity matches the physical nameplate on the robot's chest
+// without being trapped in an app-icon square.
+interface Props {
+  class?: string;
+}
+
+const { class: className = 'size-5 fill-current' } = Astro.props;
+---
+
+<svg viewBox="48 56 295 278" aria-hidden="true" class={className}>
+  <path
+    d="M88.679 209.776C87.27 209.776 85.966 210.517 85.244 211.727L51.416 268.43C49.825 271.096 51.747 274.48 54.852 274.48H118.956C120.365 274.48 121.67 275.22 122.392 276.43L153.972 329.364C154.693 330.573 155.999 331.314 157.407 331.314H228.825C231.93 331.314 233.852 327.93 232.261 325.264L173.097 226.1C170.148 221.158 165.811 217.035 160.54 214.163C155.269 211.292 149.255 209.776 143.13 209.776H88.679Z"
+  ></path>
+  <path
+    d="M182.316 61.644C180.765 59.043 176.998 59.044 175.446 61.645L139.736 121.513C138.983 122.775 138.983 124.349 139.736 125.612L261.301 329.364C262.023 330.573 263.328 331.314 264.736 331.314H336.154C339.259 331.314 341.181 327.93 339.59 325.264L182.316 61.644Z"
+  ></path>
+</svg>

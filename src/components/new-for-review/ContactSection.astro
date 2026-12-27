@@ -1,0 +1,186 @@
+---
+// Reuses the existing Web3Forms relay so the destination email address never
+// appears in the repository or built output.
+const ACCESS_KEY = 'bb4e437c-51d9-4ba4-a228-bcdd4303058f';
+
+const studioDetails = [
+  { term: 'Headquarters', detail: 'Siljangade 1, 2300 Copenhagen S' },
+  { term: 'Coordinates', detail: '55.667° N, 12.608° E' },
+  { term: 'Direct review', detail: 'Handled by our robotics and operations team.' },
+] as const;
+
+const labelClass = 'block font-mono text-sm uppercase tracking-wide text-ink sm:text-[0.75rem]';
+const inputClass =
+  'mt-2 w-full rounded-xl bg-canvas px-4 py-3 text-base/6 text-ink ring-1 ring-zinc-950/12 placeholder:text-ink-muted focus:outline-2 -outline-offset-1 focus:outline-cobalt sm:py-2.5 sm:text-sm/6';
+---
+
+<section id="contact" class="py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+      <div class="flex flex-col gap-6 lg:col-span-5">
+        <p class="font-mono text-sm uppercase tracking-wide text-ink-secondary tabular-nums sm:text-[0.8125rem]">
+          05 / Get In Touch
+        </p>
+        <h2 class="max-w-[16ch] font-display text-4xl font-medium tracking-tight text-balance text-ink sm:text-5xl">
+          Tell us where the repetitive work is
+        </h2>
+        <p class="max-w-[44ch] text-lg/8 text-pretty text-ink-secondary">
+          Most conversations start in the same place: someone suspects part of an operation could
+          run better, without knowing yet what is realistic today. Send us a note and we will give
+          you a straight answer on whether it is worth automating.
+        </p>
+
+        <dl class="divide-y divide-zinc-950/10 border-y border-zinc-950/10">
+          {
+            studioDetails.map(({ term, detail }) => (
+              <div class="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                <dt class="font-mono text-sm uppercase tracking-wide text-ink sm:text-[0.75rem]">
+                  {term}
+                </dt>
+                <dd class="text-base/6 text-ink-secondary tabular-nums sm:text-right sm:text-sm/6">
+                  {detail}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="rounded-2xl bg-white p-6 ring-1 ring-zinc-950/8 sm:p-8 lg:p-10">
+          <form
+            data-review-form
+            action="https://api.web3forms.com/submit"
+            method="POST"
+            class="flex flex-col gap-6"
+          >
+            <input type="hidden" name="access_key" value={ACCESS_KEY} />
+            <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off" />
+
+            <div class="grid gap-6 sm:grid-cols-2">
+              <div>
+                <label for="review-name" class={labelClass}>Name</label>
+                <input
+                  id="review-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Alex Jensen"
+                  required
+                  class={inputClass}
+                />
+              </div>
+
+              <div>
+                <label for="review-email" class={labelClass}>Work email</label>
+                <input
+                  id="review-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="Your work email"
+                  required
+                  class={inputClass}
+                />
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="review-company" class={labelClass}>Company</label>
+                <input
+                  id="review-company"
+                  name="company"
+                  type="text"
+                  autocomplete="organization"
+                  placeholder="Company name"
+                  required
+                  class={inputClass}
+                />
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="review-message" class={labelClass}>
+                  Operation or task <span class="text-ink-secondary normal-case">(optional)</span>
+                </label>
+                <textarea
+                  id="review-message"
+                  name="message"
+                  rows="4"
+                  placeholder="Briefly describe the repetitive workflow, batch mix, or floor bottleneck."
+                  class={`${inputClass} resize-y`}
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <!-- Soft/muted cobalt secondary button so the Hero CTA remains the single solid primary button -->
+              <button
+                type="submit"
+                data-submit
+                class="inline-flex items-center justify-center gap-2 rounded-full bg-cobalt/12 py-3 pr-5 pl-6 text-base font-medium text-cobalt ring-1 ring-cobalt/25 hover:bg-cobalt/18 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt disabled:cursor-default disabled:opacity-60 sm:py-2.5 sm:pr-4 sm:pl-5 sm:text-sm"
+              >
+                <span>Send inquiry</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="size-4 shrink-0 stroke-current">
+                  <path
+                    d="M3.25 8h9.5M8.75 4 12.75 8l-4 4"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"></path>
+                </svg>
+              </button>
+
+              <p class="font-mono text-sm text-ink-secondary sm:text-[0.75rem]">
+                Straight answer, no obligation.
+              </p>
+            </div>
+
+            <p
+              data-status
+              aria-live="polite"
+              class="text-base/6 text-pretty text-ink empty:hidden sm:text-sm/6"
+            >
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[data-review-form]');
+  const button = form?.querySelector<HTMLButtonElement>('[data-submit]');
+  const buttonLabel = button?.querySelector('span');
+  const status = form?.querySelector<HTMLParagraphElement>('[data-status]');
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const data = new FormData(form);
+    data.set('subject', `Enquiry from ${data.get('name')}, ${data.get('company')}`);
+
+    const originalLabel = buttonLabel?.textContent ?? 'Send inquiry';
+    if (button) button.disabled = true;
+    if (buttonLabel) buttonLabel.textContent = 'Sending...';
+    if (status) status.textContent = '';
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: data,
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message);
+
+      form.reset();
+      if (status) status.textContent = "Thanks — that's with us. We'll come back to you.";
+    } catch {
+      if (status) {
+        status.textContent =
+          "That didn't send. Please try again — if it keeps failing, something on our end is broken.";
+      }
+    } finally {
+      if (button) button.disabled = false;
+      if (buttonLabel) buttonLabel.textContent = originalLabel;
+    }
+  });
+</script>
